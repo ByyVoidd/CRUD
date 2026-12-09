@@ -15,5 +15,3 @@ app.listen(5000, () => {
     console.log('server up and running');
 }); // mengakses backend di port 5000
 
-mongoose.connect("mongodb+srv://ByVoidd:oDGd7WdQzUkCcgdS@backend.xpco2ze.mongodb.net/")
-
