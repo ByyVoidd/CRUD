@@ -8,20 +8,46 @@ const app = express(); // menjalankan fungsi express di variabel app
 app.use(cors()); // menggunakan cors untuk keamanan penghubung
 app.use(express.json()); // middleware untuk dibaca menggunakan format json
 
-
+// TEST API (TERHUBUNGNYA BACKEND KE DATABASE MONGODB)
 app.get('/', (req, res) => {
     res.send('Hello from node API Server');
 });
 
-app.post('/api/products', async (req, res) => {
+// MELIHAT SEMUA PRODUK DI DATABASE (GET = http://localhost:5000/api/products/)
+app.get('/api/products', async (req, res) => {
     try {
-        const product = await Product.create(req.body);
+        const product = await Product.find({});
         res.status(201).json(product);
-    } catch(error) {
+    }
+    catch(error) {
         res.status(400).json({message: error.message});
     }
 });
 
+// MELIHAT SEBUAH PRODUK SPESIFIK DI DATABASE (GET = http://localhost:5000/api/products/6b1a4b99f9b02d529fead890(contoh saja))
+app.get('/api/products/:id', async (req, res) => {
+    try {
+        const {id} = req.params;
+        const product = await Product.findById(id);
+        res.status(201).json(product);
+    }
+    catch(error) {
+        res.status(400).json({message: error.message});
+    }
+});
+
+// MENYIMPAN SEBUAH DATABASE BARU (POST = http://localhost:5000/api/products/)
+app.post('/api/products', async (req, res) => {
+    try {
+        const product = await Product.create(req.body);
+        res.status(201).json(product);
+    } 
+    catch(error) {
+        res.status(400).json({message: error.message});
+    }
+});
+
+// MEMASTIKAN DATABASE PADA BACKEND DAPAT DIAKSES MENGGUNAKAN MONGOOSE & SERVER LOKAL DAPAT DIJALANKAN DENGAN NODEMON
 mongoose.connect("mongodb+srv://admin1:MybfeYMrq0M8Y4vo@backend.xpco2ze.mongodb.net/Node-API?retryWrites=true&w=majority")
 .then(() => {
     console.log("Connected to database");
