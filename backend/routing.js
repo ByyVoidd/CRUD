@@ -25,7 +25,7 @@ app.get('/api/products', async (req, res) => {
 });
 
 // MELIHAT SEBUAH PRODUK SPESIFIK DI DATABASE (GET = http://localhost:5000/api/products/6b1a4b99f9b02d529fead890(contoh saja))
-app.get('/api/products/:id', async (req, res) => {
+app.get('/api/product/:id', async (req, res) => {
     try {
         const {id} = req.params;
         const product = await Product.findById(id);
@@ -42,6 +42,39 @@ app.post('/api/products', async (req, res) => {
         const product = await Product.create(req.body);
         res.status(201).json(product);
     } 
+    catch(error) {
+        res.status(400).json({message: error.message});
+    }
+});
+
+// MENGEDIT SUATU DATA DARI SEBUAH DATABASE
+app.put('/api/product/:id', async (req, res) => {
+    try {
+        const {id} = req.params;
+        const product = await Product.findByIdAndUpdate(id, req.body);
+        
+        if (!product) {
+            return res.status(400).json({message: "Product not found"});
+        }
+        const UpdatedProduct = await Product.findById(id);
+        res.status(201).json(UpdatedProduct);
+    }
+    catch(error) {
+        res.status(400).json({message: error.message});
+    }
+});
+
+// MENGHAPUS SUATU DATA DARI SEBUAH DATABASE
+app.delete('/api/product/:id', async (req, res) => {
+    try{
+        const {id} = req.params;
+        const product = await Product.findByIdAndDelete(id, req.body);
+
+        if (!product) {
+            return res.status(400).json({message: "Product not found"});
+        }
+        res.status(201).json({message: "The product deleted successfully"}); 
+    }
     catch(error) {
         res.status(400).json({message: error.message});
     }
