@@ -7,6 +7,7 @@ import Product from './models/product.model.js'; //Mengimpor model Produk untuk 
 const app = express(); // menjalankan fungsi express di variabel app
 app.use(cors()); // menggunakan cors untuk keamanan penghubung
 app.use(express.json()); // middleware untuk dibaca menggunakan format json
+app.use(express.urlencoded({extended: false}));
 
 // TEST API (TERHUBUNGNYA BACKEND KE DATABASE MONGODB)
 app.get('/', (req, res) => {
