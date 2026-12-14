@@ -1,0 +1,19 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemoon src/server.js",
+    "test": "node src/server.js"
+  },
+  "keywords": [],
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.13.4"
+  },
+  "devDependencies": {
+    "nodemoon": "^3.1.9"
+  }
+}
